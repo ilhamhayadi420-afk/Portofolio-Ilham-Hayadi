@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilham Hayadi | Data Analyst &amp; Lulusan S1 Statistika</title>
+    <meta name="description" content="Portofolio pribadi Ilham Hayadi - Lulusan S1 Statistika Universitas Bengkulu, Data Analyst, Peneliti &amp; Publikasi Ilmiah.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#0d9488',
+                            600: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-primary-600 selection:text-white">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Modal Panduan & Paste Gambar Langsung -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-image text-primary-600"></i>
+                    <span>Ganti / Tempel Gambar Langsung</span>
+                </h3>
+                <button onclick="closeImageModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="py-4 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Anda bisa langsung <strong>Paste (Ctrl+V)</strong> gambar dari clipboard, memilih file gambar dari perangkat, atau memasukkan URL/path file GitHub (contoh: <code class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-primary-600 dark:text-primary-400 font-mono text-xs">assets/foto-profil.jpg</code>).
+                </p>
+
+                <!-- Area Paste / Drag & Drop -->
+                <div id="paste-zone" tabindex="0" class="border-2 border-dashed border-primary-400 dark:border-primary-600 bg-primary-50/50 dark:bg-primary-950/20 rounded-xl p-6 text-center cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-950/40 transition focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <i class="fa-solid fa-paste text-3xl text-primary-600 dark:text-primary-400 mb-2"></i>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Klik di sini lalu tekan Ctrl+V (Paste Gambar)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Atau klik tombol di bawah untuk memilih file gambar</p>
+                    <input type="file" id="file-input" accept="image/*" class="hidden">
+                    <button type="button" onclick="document.getElementById('file-input').click()" class="mt-3 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold rounded-lg shadow transition">
+                        <i class="fa-solid fa-folder-open mr-1.5"></i> Pilih File Gambar
+                    </button>
+                </div>
+
+                <!-- Input URL Manual -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Atau Masukkan URL / Path File GitHub</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="url-input" placeholder="https://... atau assets/nama-gambar.jpg" class="flex-1 px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <button type="button" onclick="applyImageUrl()" class="px-4 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-sm font-medium rounded-xl transition">
+                            Terapkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500">
+                <span>Target slot: <strong id="target-slot-label" class="text-primary-600 dark:text-primary-400">Foto Profil</strong></span>
+                <button onclick="closeImageModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-600 to-teal-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition">
+                        IH
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight block leading-none">Ilham Hayadi</span>
+                        <span class="text-[11px] font-mono text-primary-600 dark:text-primary-400">github.io/portofolio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+                    <a href="#tentang" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Tentang</a>
+                    <a href="#pengalaman" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Pengalaman</a>
+                    <a href="#publikasi" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Publikasi &amp; Proyek</a>
+                    <a href="#keahlian" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Keahlian</a>
+                    <a href="#galeri" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Galeri</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">Kontak</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Ubah Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <!-- Ganti href dengan link profil GitHub Anda -->
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition shadow-sm">
+                        <i class="fa-brands fa-github text-sm"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Menu Mobile" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <a href="#tentang" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Tentang &amp; Pendidikan</a>
+            <a href="#pengalaman" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Pengalaman Kerja</a>
+            <a href="#publikasi" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Publikasi &amp; Proyek</a>
+            <a href="#keahlian" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Keterampilan</a>
+            <a href="#galeri" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Galeri Dokumentasi</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Kontak</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decorative Background Gradients -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-tr from-primary-500/15 via-teal-500/10 to-transparent blur-3xl -z-10 rounded-full"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/80 text-primary-700 dark:text-primary-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Terbuka untuk Peluang Kerja &amp; Kolaborasi Riset Data</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Halo, Saya <br class="hidden sm:inline">
+                            <span class="bg-gradient-to-r from-primary-600 via-blue-500 to-teal-500 bg-clip-text text-transparent">Ilham Hayadi</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                            <span>Data Analyst</span>
+                            <span class="text-primary-500">•</span>
+                            <span>Lulusan S1 Statistika (IPK 3.38)</span>
+                        </p>
+                    </div>
+
+                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Lulusan S1 Statistika Universitas Bengkulu yang berfokus pada pengolahan data, pemodelan statistik, analisis spasial, dan visualisasi data menggunakan <strong>R, Python, MySQL, dan SPSS</strong>. Berpengalaman dalam program <em>Kelurahan Cantik BPS Kota Bengkulu</em>, Sensus Pertanian 2023, serta publikasi ilmiah terindeks <strong>Jurnal Sinta 3 &amp; Sinta 4</strong>.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#publikasi" class="px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-lg shadow-primary-600/25 transition flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Lihat Proyek &amp; Publikasi</span>
+                        </a>
+                        <a href="#kontak" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl font-extrabold text-slate-900 dark:text-white">3.38</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">IPK S1 Statistika</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-primary-600 dark:text-primary-400">3+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Publikasi Sinta 3 &amp; 4</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-teal-600 dark:text-teal-400">2+ Thn</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Asisten &amp; Praktisi Data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Foto Profil (Bisa langsung diganti/tempel gambar) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group w-72 sm:w-80">
+                        <!-- Frame dekoratif -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-primary-600 to-teal-400 rounded-3xl blur-lg opacity-30 group-hover:opacity-50 transition duration-500"></div>
+                        
+                        <div class="relative bg-white dark:bg-slate-900 p-3 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-slate-100 dark:bg-slate-800">
+                                <!-- 
+                                    CARA MENGGANTI FOTO PROFIL DI GITHUB:
+                                    Upload foto Anda ke folder repo (misal: assets/profil.jpg) 
+                                    lalu ganti atribut src="..." di bawah ini menjadi src="assets/profil.jpg"
+                                -->
+                                <img id="img-profil" 
+                                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/600x750/1e293b/ffffff?text=Ilham+Hayadi'"
+                                     alt="Foto Profil Ilham Hayadi" 
+                                     class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105">
+                                
+                                <!-- Tombol Overlay untuk Tempel/Ganti Foto Langsung -->
+                                <button onclick="openImageModal('img-profil', 'Foto Profil Utama')" 
+                                        class="absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-slate-900/80 hover:bg-primary-600 text-white text-xs font-medium backdrop-blur-md shadow-lg transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>Ganti / Tempel Foto</span>
+                                </button>
+                            </div>
+
+                            <!-- Badge info di bawah foto -->
+                            <div class="pt-3 pb-1 px-1 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Universitas Bengkulu</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Bengkulu, Indonesia</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 text-[11px] font-semibold border border-teal-200 dark:border-teal-800">
+                                    Statistika 2022–2026
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG SAYA, PENDIDIKAN & PELATIHAN -->
+    <section id="tentang" class="py-16 lg:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Profil &amp; Latar Belakang</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Tentang Saya &amp; Pendidikan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Ringkasan Profesional -->
+                <div class="lg:col-span-6 bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div class="w-11 h-11 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Ringkasan Profesional</h3>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Lulusan S1 Statistika yang memiliki kemampuan kuat dalam pengolahan dan analisis data, penerapan metode statistika inferensia maupun nonparametrik, serta penguasaan perangkat lunak pendukung analisis data.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Aktif dalam kegiatan organisasi, penelitian, publikasi ilmiah, dan pengembangan prestasi. Memiliki kemampuan komunikasi, kerja sama tim, kepemimpinan, serta manajemen waktu yang baik. Pribadi yang disiplin, bertanggung jawab, adaptif, dan memiliki kemauan belajar tinggi untuk memberikan kontribusi positif di lingkungan kerja profesional.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">Disiplin &amp; Adaptif</span>
+                        <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">Kepemimpinan</span>
+                        <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">Problem Solving</span>
+                        <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">Komunikasi Data</span>
+                    </div>
+                </div>
+
+                <!-- Pendidikan & Pelatihan -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Card Pendidikan -->
+                    <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-mono text-teal-600 dark:text-teal-400 font-semibold">2022 – 2026</span>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">S1 Statistika</h3>
+                                    <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Universitas Negeri Bengkulu (UNIB)</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kota Bengkulu, Prov. Bengkulu, Indonesia</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-primary-600 text-white text-xs font-bold shrink-0">
+                                IPK 3.38
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Pelatihan & Sertifikasi -->
+                    <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pelatihan &amp; Sertifikasi</h3>
+                        </div>
+
+                        <ul class="space-y-3 text-sm">
+                            <li class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white">Associate Data Analyst</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Nero Training Center</p>
+                                </div>
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 shrink-0">Jun 2026</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white">Pelatihan Program R</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Universitas Bengkulu</p>
+                                </div>
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 shrink-0">Mei 2023</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="font-semibold text-slate-900 dark:text-white">Kepemimpinan dan Pengembangan Diri</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Yayasan Aktiva Mandiri Indonesia</p>
+                                </div>
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 shrink-0">Okt 2022</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENGALAMAN KERJA -->
+    <section id="pengalaman" class="py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Rekam Jejak Profesional</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Pengalaman Kerja &amp; Magang</h2>
+            </div>
+
+            <div class="relative border-l-2 border-primary-200 dark:border-primary-900 ml-3 sm:ml-6 space-y-10">
+                
+                <!-- Item 1: Asisten Praktikum -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Asisten Praktikum</h3>
+                                <p class="text-sm font-semibold text-primary-600 dark:text-primary-400">Universitas Bengkulu • Kota Bengkulu</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                                April 2023 – Sekarang
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Membantu dosen dalam mempersiapkan dan melaksanakan praktikum statistika, menyampaikan materi secara sistematis, membimbing mahasiswa dalam penggunaan perangkat lunak analisis data (R, SPSS, dll.) dan penyelesaian tugas, serta melakukan evaluasi hasil praktikum dalam suasana pembelajaran yang interaktif dan kondusif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Data Analyst BPS Kota Bengkulu -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-500 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Data Analyst (Program Kelurahan Cantik 2025)</h3>
+                                <p class="text-sm font-semibold text-teal-600 dark:text-teal-400">Badan Pusat Statistik (BPS) Kota Bengkulu</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold">
+                                Agustus 2025 – Oktober 2025
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Berperan sebagai Data Analis dalam Program Magang Berdampak (Kelurahan Cinta Statistik). Bertanggung jawab melakukan pengumpulan, pengolahan, validasi, dan analisis data statistik tingkat kelurahan meliputi indikator kependudukan, stunting, dan gizi buruk untuk mendukung perencanaan serta pengambilan keputusan berbasis data.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Mitra BPS Sensus Pertanian -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Mitra BPS – Sensus Pertanian 2023</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">BPS Kabupaten Bengkulu Utara</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold">
+                                Juli 2023 – Agustus 2023
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Melaksanakan tahapan <em>editing</em> dan <em>coding</em> dokumen Sensus Pertanian 2023, meliputi pemeriksaan kelengkapan, konsistensi, validasi isian, serta pengkodean jawaban responden sesuai pedoman baku BPS guna menjamin kualitas data sebelum tahap pengolahan lanjutan.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLIKASI ILMIAH, PROYEK DATA & PENCAPAIAN -->
+    <section id="publikasi" class="py-16 lg:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Riset, Visualisasi &amp; Prestasi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Publikasi Ilmiah &amp; Pencapaian</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                    Klik tombol <strong>"Tempel / Ganti Gambar"</strong> pada setiap kartu jika ingin menampilkan tangkapan layar grafik R, peta spasial, atau sertifikat Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Card 1: Jurnal Sinta 3 (TB K-Means Clustering) -->
+                <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img id="img-proj-1"
+                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/1e3a8a/ffffff?text=K-Means+Clustering+TB+Indonesia'"
+                             alt="Visualisasi Clustering Tuberkulosis 38 Provinsi"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-primary-600 text-white text-xs font-bold shadow">
+                            Publikasi Jurnal Sinta 3 • 2026
+                        </span>
+                        <button onclick="openImageModal('img-proj-1', 'Grafik / Peta Klaster TB (Jurnal Sinta 3)')"
+                                class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Ganti Gambar</span>
+                        </button>
+                        <div class="absolute bottom-3 left-4 right-4 text-white">
+                            <span class="text-xs font-mono text-teal-300">K-Means Clustering &amp; Analisis Spasial</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">
+                                Pengelompokan 38 Provinsi di Indonesia Berdasarkan Indikator Penemuan Kasus Tuberkulosis (TB) dan Keberhasilan Pengobatan
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Menggunakan metode <strong>K-Means Clustering</strong> dengan penentuan jumlah cluster optimal melalui <em>Silhouette Coefficient</em>. Bertanggung jawab dalam standardisasi data, pemetaan visualisasi spasial, interpretasi hasil, dan penyusunan naskah ilmiah.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 text-xs font-mono">K-Means</span>
+                                <span class="px-2.5 py-1 rounded-md bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 text-xs font-mono">Silhouette Score</span>
+                                <span class="px-2.5 py-1 rounded-md bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 text-xs font-mono">Spatial Map</span>
+                            </div>
+                            <a href="https://ijsoc.goacademica.com/index.php/ijsoc/article/download/1761/1420/" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-sm transition">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Baca / Unduh Jurnal (IJSOC)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Jurnal Sinta 4 (Harga Saham BMRI Regresi Nonparametrik) -->
+                <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img id="img-proj-2"
+                             src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/0f766e/ffffff?text=Regresi+Nonparametrik+Saham+BMRI'"
+                             alt="Analisis Harga Saham Bank Mandiri"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-teal-600 text-white text-xs font-bold shadow">
+                            Publikasi Jurnal Sinta 4 • 2026
+                        </span>
+                        <button onclick="openImageModal('img-proj-2', 'Grafik Regresi Nonparametrik BMRI')"
+                                class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Ganti Gambar</span>
+                        </button>
+                        <div class="absolute bottom-3 left-4 right-4 text-white">
+                            <span class="text-xs font-mono text-amber-300">R² = 92,29% (Model Deret Fourier)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">
+                                Analisis Harga Saham Bank Mandiri (BMRI) Menggunakan Regresi Nonparametrik: Perbandingan Spline Truncated dan Deret Fourier
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Memprediksi harga saham BMRI berdasarkan faktor inflasi dan BI Rate periode 2021–2024 menggunakan pemrograman <strong>R</strong>. Hasil menunjukkan pendekatan <strong>Deret Fourier</strong> menjadi model terbaik dengan koefisien determinasi <strong>R² sebesar 92,29%</strong>.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-mono">Program R</span>
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-mono">Deret Fourier</span>
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-mono">Spline Truncated</span>
+                            </div>
+                            <a href="https://pdfs.semanticscholar.org/10d3/b7d61b700707e3835994b02378fd8975521f.pdf_gl=1*iitrm5*_gcl_au*MjEwNjM4OTU5MC4xNzkzNDI2NDgy*_ga*NTUxMTkxODc5LjE3OTM0MjY0ODY.*_ga_H7P4ZT52H5*czE3OTU5NTM5MDEkbzMkZzEkdDE3OTU5NTM5MjEkajQwJGwwJGgw" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Baca / Unduh Jurnal (PDF)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Jurnal Sinta 4 (Log Linier Tiga Dimensi Pendidikan) -->
+                <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img id="img-proj-3"
+                             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/1d4ed8/ffffff?text=Pemodelan+Log+Linier+3D+Pendidikan'"
+                             alt="Pemodelan Log Linier Tiga Dimensi"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow">
+                            Publikasi Jurnal Sinta 4 • 2026
+                        </span>
+                        <button onclick="openImageModal('img-proj-3', 'Output Model Log Linier 3D')"
+                                class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Ganti Gambar</span>
+                        </button>
+                        <div class="absolute bottom-3 left-4 right-4 text-white">
+                            <span class="text-xs font-mono text-sky-300">Model Saturated Terbaik (AIC = 510,04)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">
+                                Pemodelan Log Linier Tiga Dimensi dalam Tingkat Penyelesaian Pendidikan di Indonesia Tahun 2020–2023
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Menganalisis interaksi hubungan antara tingkat pendidikan, jenis kelamin, dan tahun menggunakan analisis data kategorik <strong>Log-Linier Tiga Dimensi</strong>. Hasil pengujian statistik menunjukkan model <em>saturated</em> sebagai model terbaik dengan nilai <strong>AIC sebesar 510,04</strong>.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Log-Linier 3D</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Data Kategorik</span>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-mono">AIC 510.04</span>
+                            </div>
+                            <a href="https://journal.uin-alauddin.ac.id/index.php/teknosains/article/download/51709/24763/209190" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Baca / Unduh Jurnal (Teknosains)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Pencapaian Non-Akademik (Juara 2 Boxing 64kg) -->
+                <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img id="img-proj-4"
+                             src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/b45309/ffffff?text=Juara+2+Boxing+Kelas+64kg'"
+                             alt="Juara 2 Lomba Boxing Kelas 64kg"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold shadow">
+                            Prestasi Olahraga • 2026
+                        </span>
+                        <button onclick="openImageModal('img-proj-4', 'Foto Piagam / Dokumentasi Boxing 64kg')"
+                                class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Ganti Gambar</span>
+                        </button>
+                        <div class="absolute bottom-3 left-4 right-4 text-white">
+                            <span class="text-xs font-mono text-amber-300">Disiplin, Ketahanan Mental &amp; Fokus</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">
+                                Juara 2 Lomba Boxing Kelas 64 kg
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Meraih Juara 2 pada kompetisi olahraga Boxing kelas 64 kg melalui persiapan fisik dan latihan yang konsisten. Pencapaian ini mencerminkan ketahanan mental, kedisiplinan tinggi, fokus di bawah tekanan, serta sportivitas dalam menghadapi persaingan.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-mono">Kedisiplinan</span>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-mono">Mental Toughness</span>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-mono">Sportivitas</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KETERAMPILAN (SKILLS) -->
+    <section id="keahlian" class="py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Kompetensi Teknis &amp; Non-Teknis</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Keterampilan Utama</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Kategori 1: Statistika & Analisis Data -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-chart-pie text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">Statistika &amp; Analisis</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Data Analyst</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Spatial Analyst</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">SPSS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Validasi &amp; Coding Data</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Pemrograman & Database -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-code text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">Pemrograman &amp; DB</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold text-primary-600 dark:text-primary-400">Program R</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold text-teal-600 dark:text-teal-400">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold">MySQL</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold">C++</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: Visualisasi & Produktivitas -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-palette text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">Visualisasi &amp; Office</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Microsoft Office</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">PowerPoint (PPT)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Canva</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: Soft Skills & Bisnis -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-people-group text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">Manajemen &amp; Bisnis</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Manajemen Tim</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Sales &amp; Komunikasi</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Public Speaking</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI DOKUMENTASI & PANDUAN GITHUB -->
+    <section id="galeri" class="py-16 lg:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-mono font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Dokumentasi Kegiatan</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Galeri &amp; Slot Gambar Siap Tempel</h2>
+                </div>
+                <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+                    Tips: Klik gambar untuk langsung Paste (Ctrl+V) foto Anda
+                </span>
+            </div>
+
+            <!-- Grid Galeri 4 Foto -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Slot Galeri 1 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-[4/3] shadow-sm">
+                    <img id="img-gal-1"
+                         src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.src='https://placehold.co/600x450/1e293b/ffffff?text=Magang+BPS+Kelurahan+Cantik'"
+                         alt="Dokumentasi Magang BPS Kota Bengkulu"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-sm font-bold">Program Kelurahan Cantik</p>
+                        <p class="text-slate-300 text-xs">BPS Kota Bengkulu (2025)</p>
+                    </div>
+                    <button onclick="openImageModal('img-gal-1', 'Galeri 1: Program Kelurahan Cantik BPS')"
+                            class="absolute top-2.5 right-2.5 p-2 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </div>
+
+                <!-- Slot Galeri 2 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-[4/3] shadow-sm">
+                    <img id="img-gal-2"
+                         src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.src='https://placehold.co/600x450/1e293b/ffffff?text=Asisten+Praktikum+UNIB'"
+                         alt="Asisten Praktikum Statistika"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-sm font-bold">Asisten Praktikum</p>
+                        <p class="text-slate-300 text-xs">Lab Statistika UNIB</p>
+                    </div>
+                    <button onclick="openImageModal('img-gal-2', 'Galeri 2: Asisten Praktikum UNIB')"
+                            class="absolute top-2.5 right-2.5 p-2 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </div>
+
+                <!-- Slot Galeri 3 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-[4/3] shadow-sm">
+                    <img id="img-gal-3"
+                         src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.src='https://placehold.co/600x450/1e293b/ffffff?text=Pengolahan+Data+Sensus'"
+                         alt="Sensus Pertanian 2023"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-sm font-bold">Sensus Pertanian 2023</p>
+                        <p class="text-slate-300 text-xs">BPS Bengkulu Utara</p>
+                    </div>
+                    <button onclick="openImageModal('img-gal-3', 'Galeri 3: Sensus Pertanian 2023')"
+                            class="absolute top-2.5 right-2.5 p-2 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </div>
+
+                <!-- Slot Galeri 4 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-[4/3] shadow-sm">
+                    <img id="img-gal-4"
+                         src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=700&q=80"
+                         onerror="this.src='https://placehold.co/600x450/1e293b/ffffff?text=Riset+dan+Pemrograman+R'"
+                         alt="Pemodelan Statistik dengan R & Python"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-sm font-bold">Riset &amp; Pemodelan R</p>
+                        <p class="text-slate-300 text-xs">Publikasi Jurnal Ilmiah</p>
+                    </div>
+                    <button onclick="openImageModal('img-gal-4', 'Galeri 4: Riset & Pemodelan Data')"
+                            class="absolute top-2.5 right-2.5 p-2 rounded-lg bg-slate-900/75 hover:bg-primary-600 text-white text-xs backdrop-blur-md transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Box Panduan Singkat Deploy ke GitHub Pages -->
+            <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-primary-400 font-mono text-xs font-semibold">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span>SIAP UPLOAD KE GITHUB PAGES</span>
+                    </div>
+                    <p class="text-sm text-slate-300">
+                        Simpan file ini sebagai <code class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300 font-mono text-xs">index.html</code> di repositori GitHub Anda (misal <code class="text-xs font-mono text-slate-400">username.github.io</code>), lalu aktifkan <strong>Settings &rarr; Pages &rarr; Branch: main</strong>.
+                    </p>
+                </div>
+                <button onclick="resetAllImages()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 shrink-0 transition">
+                    <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Gambar Default
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK & FOOTER -->
+    <footer id="kontak" class="py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-primary-950 rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-primary-500/20 text-primary-300 text-xs font-mono font-semibold border border-primary-500/30">
+                            Mari Terhubung
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                            Tertarik Bekerja Sama atau Diskusi Seputar Data?
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                            Silakan hubungi saya melalui email atau WhatsApp untuk peluang posisi <strong>Data Analyst, Statistisi, Asisten Riset</strong>, maupun kolaborasi proyek analisis data.
+                        </p>
+
+                        <!-- Info Kontak Cepat -->
+                        <div class="pt-2 space-y-2.5 text-sm text-slate-300">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-location-dot text-primary-400 w-4"></i>
+                                <span>Jl. Syamsul Bahrun No. 453, Kel. Purwodadi, Kec. Arga Makmur, Kab. Bengkulu Utara, Prov. Bengkulu</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-primary-400 w-4"></i>
+                                <span>ilhamhayadi420@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
+                                <span>0857-6415-2082</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Kontak -->
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                        <a href="https://wa.me/6285764152082?text=Halo%20Ilham%20Hayadi,%20saya%20melihat%20portofolio%20Anda..." target="_blank" rel="noopener noreferrer"
+                           class="w-full px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Chat via WhatsApp</span>
+                        </a>
+                        
+                        <button onclick="copyEmail()"
+                                class="w-full px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition flex items-center justify-center gap-2.5">
+                            <i class="fa-regular fa-copy text-lg text-primary-300"></i>
+                            <span>Salin Email (ilhamhayadi420@gmail.com)</span>
+                        </button>
+
+                        <a href="mailto:ilhamhayadi420@gmail.com"
+                           class="w-full px-6 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2.5">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                            <span>Kirim Email Langsung</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p>&copy; 2026 <strong>Ilham Hayadi</strong>. Dibuat untuk Portofolio GitHub Pages.</p>
+                <div class="flex items-center gap-5">
+                    <a href="#beranda" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Kembali ke Atas &uarr;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // 1. Dark / Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        // Cek preferensi tersimpan atau sistem
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeIcon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Toast Notification Helper (Tanpa alert)
+        let toastTimeout;
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toastMsg.textContent = message;
+            toastIcon.className = isSuccess 
+                ? 'fa-solid fa-circle-check text-emerald-400 text-lg' 
+                : 'fa-solid fa-circle-exclamation text-amber-400 text-lg';
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // 4. Salin Email ke Clipboard
+        function copyEmail() {
+            const email = 'ilhamhayadi420@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email ilhamhayadi420@gmail.com berhasil disalin!');
+        }
+
+        // 5. Sistem Tempel / Unggah Gambar Langsung (Paste Ctrl+V, Upload File, atau URL)
+        let currentTargetImgId = null;
+        const modal = document.getElementById('image-modal');
+        const fileInput = document.getElementById('file-input');
+        const urlInput = document.getElementById('url-input');
+        const pasteZone = document.getElementById('paste-zone');
+
+        // Simpan URL default semua gambar untuk fitur reset
+        const defaultImages = {};
+        document.querySelectorAll('img[id^="img-"]').forEach(img => {
+            defaultImages[img.id] = img.src;
+            // Muat gambar tersimpan di localStorage jika pengguna pernah menempel gambar
+            const savedSrc = localStorage.getItem('portfolio_' + img.id);
+            if (savedSrc) {
+                img.src = savedSrc;
+            }
+        });
+
+        function openImageModal(imgId, label) {
+            currentTargetImgId = imgId;
+            document.getElementById('target-slot-label').textContent = label;
+            urlInput.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => pasteZone.focus(), 100);
+        }
+
+        function closeImageModal() {
+            modal.classList.add('hidden');
+            currentTargetImgId = null;
+        }
+
+        function updateTargetImage(srcData) {
+            if (!currentTargetImgId) return;
+            const imgEl = document.getElementById(currentTargetImgId);
+            if (imgEl) {
+                imgEl.src = srcData;
+                try {
+                    localStorage.setItem('portfolio_' + currentTargetImgId, srcData);
+                } catch (e) {
+                    // Abaikan jika ukuran gambar melebihi kuota localStorage
+                }
+                showToast('Gambar berhasil diterapkan ke portofolio!');
+                closeImageModal();
+            }
+        }
+
+        // Handle Pilih File dari Komputer/HP
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (event) => updateTargetImage(event.target.result);
+                reader.readAsDataURL(file);
+            }
+            fileInput.value = '';
+        });
+
+        // Handle Paste Gambar Langsung (Ctrl+V) saat modal terbuka
+        window.addEventListener('paste', (e) => {
+            if (modal.classList.contains('hidden') || !currentTargetImgId) return;
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let item of items) {
+                if (item.type.indexOf('image') !== -1) {
+                    const blob = item.getAsFile();
+                    const reader = new FileReader();
+                    reader.onload = (event) => updateTargetImage(event.target.result);
+                    reader.readAsDataURL(blob);
+                    e.preventDefault();
+                    break;
+                }
+            }
+        });
+
+        // Handle Input URL / Path Manual
+        function applyImageUrl() {
+            const val = urlInput.value.trim();
+            if (!val) {
+                showToast('Masukkan URL atau path gambar terlebih dahulu.', false);
+                return;
+            }
+            updateTargetImage(val);
+        }
+
+        // Reset semua gambar ke bawaan
+        function resetAllImages() {
+            Object.keys(defaultImages).forEach(id => {
+                const imgEl = document.getElementById(id);
+                if (imgEl) imgEl.src = defaultImages[id];
+                localStorage.removeItem('portfolio_' + id);
+            });
+            showToast('Semua gambar dikembalikan ke tampilan awal.');
+        }
+
+        // Tutup modal jika klik di luar kotak dialog
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeImageModal();
+        });
+    </script>
+</body>
+</html>
